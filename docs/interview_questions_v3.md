@@ -108,8 +108,10 @@ No.
 - **Lane keeping:** about 0.25 s. Up to +150 ms of injected lane latency still kept the lane. At +250 ms
   the 0.3 s stale gate rejects about half the results and LKA is unavailable 57–65 % of the time.
 - **Braking:** on a 50 km/h curve one GPU run stopped at 13.7 m and one RNGD run at 2.1 m (N = 1 each, detection
-  age p95 30 vs 90 ms). The runs braked once vs twice, so the gap is not an effect size of the extra age.
-  min_gap values are relative comparisons inside the simulator, not real braking margins.
+  age p95 30 vs 90 ms). The runs braked once vs twice, so the gap is not an effect size of the extra age. In a GPU proxy (v3.1, `experiments/results/v3_1_summary.md`), +60 ms detection age with 0.566 of the updates
+  lowered the repeated baseline (4.47 ± 0.55 m, N = 10) by 2.02 m (bootstrap CI −2.75 to −1.24; +90 ms: −0.78 m);
+  the proxy is a GPU run, not an RNGD run.
+  min_gap values are relative comparisons inside the simulator, not real braking margins (sliding physics included).
 
 **How are multiple models scheduled on the NPU?**
 One model per PE (`furiosa:0` detection, `furiosa:1` lane), each with its own worker, fed by one upload

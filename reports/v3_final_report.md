@@ -184,7 +184,10 @@ faults). Minimum gaps:
 | Curve + static obstacle, 50 km/h | 17.5 m | 12.4 m |
 
 The curve pair (N = 1 each) differs by 11.6 m, but the GPU run braked once and the RNGD run twice, so the gap
-is not an effect size of the extra detection age. Min_gap values are relative comparisons inside the simulator, not real braking margins.
+is not an effect size of the extra detection age. Repeats and a GPU proxy (v3.1, `experiments/results/v3_1_summary.md`):
+baseline 4.47 ± 0.55 m (N = 10); +60 ms detection age with 0.566 of the updates −2.02 m (bootstrap CI −2.75 to −1.24,
+N = 5); +90 ms −0.78 m. The proxy is a GPU run, not an RNGD run. Absolute min_gap values include the simulator sliding
+state (`docs/ros2_extension/INVESTIGATION.md` §4), so they are relative comparisons, not real braking margins.
 
 **Arbitration check (all V3 logs):**
 - 29,618 braking ticks, all in `AEB_PRIORITY` or `AEB_AND_LKA_DEGRADED`.
@@ -298,8 +301,8 @@ The B+C failover configuration handles this, as the stall and crash runs show.
 
 ## 16. Known limitations
 1. **The remote RNGD loop is near-real-time, not real-time.** Detection age p95 is 121–126 ms vs 30 ms
-   on the GPU. Its effect on the 50 km/h braking margin is not measured as an effect size (single runs with
-   different brake paths).
+   on the GPU. In a GPU proxy of that path (not an RNGD run) the 50 km/h braking margin fell by 0.8–2.0 m (v3.1;
+   min_gap is relative only, sliding physics included).
 2. **Modes C/D need lane failover** to survive transport degradation (§14).
 3. **Unneeded braking on the 39 m-radius curve** (4/10 runs), and early braking for a kerbside pedestrian
    while cornering.
@@ -338,8 +341,8 @@ bash scripts/v3_matrix_focused.sh lk_strong lane_age lane_age2 comb_a comb_b com
   - a split-conv workaround for YOLO26s
 - **Where system latency dominates.** Remote transport turns 2–3 ms of compute into 60–100 ms of latency
   and 120 ms of perception age. Lane keeping tolerates this, because the measured limit is about 0.25 s.
-  At 50 km/h the single-run braking margins differ by 11.6 m, but the runs took different brake paths, so this
-  is not an effect size.
+  In a GPU proxy of the remote path (not an RNGD run), the 50 km/h braking margin fell by 0.8–2.0 m (v3.1;
+  min_gap is relative only, sliding physics included); the 11.6 m single-run gap is not an effect size.
 - **Where runtime behaviour matters more than numerics.** The scary night/rain result turned out to be
   request timeouts plus a missing lane fallback, not the NPU's arithmetic. Two simulation bugs (hidden
   failover wait, ineffective stale injection) were found because the numbers looked too good.

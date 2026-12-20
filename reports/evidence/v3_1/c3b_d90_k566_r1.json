@@ -1,0 +1,166 @@
+{
+  "runs": [
+    {
+      "scenario": "curve_lead_brake",
+      "kind": "lead_brake",
+      "route": "mild",
+      "map": "Town04",
+      "mode": "A",
+      "ego_kmh": 50.0,
+      "radar": false,
+      "scheduler": "fixed",
+      "fault": null,
+      "weather": "ClearNoon",
+      "sched_counts": {
+        "det": 400,
+        "lane": 200,
+        "frames": 400
+      },
+      "failover_events": [],
+      "lane_geometry_stats": {
+        "ok": 66,
+        "one_side": 134,
+        "fail": 0
+      },
+      "det_gate": {
+        "n_new": 393,
+        "n_stale": 0,
+        "n_failed": 0,
+        "n_none": 25
+      },
+      "lane_gate": {
+        "n_new": 200,
+        "n_stale": 0,
+        "n_failed": 0,
+        "n_none": 0
+      },
+      "det_age_ms": {
+        "n": 393,
+        "mean": 27.76081424936387,
+        "p50": 29.99999999999936,
+        "p95": 30.000000000001137,
+        "p99": 40.000000000000036,
+        "max": 250.0
+      },
+      "lane_age_ms": {
+        "n": 200,
+        "mean": 20.19999999999998,
+        "p50": 20.000000000000018,
+        "p95": 20.00000000000135,
+        "p99": 20.00000000000135,
+        "max": 60.0
+      },
+      "det_latency_ms": {
+        "n": 220,
+        "mean": 21.763679547637533,
+        "p50": 21.18390001123771,
+        "p95": 26.78435499547049,
+        "p99": 31.529198022326455,
+        "max": 33.41849998105317
+      },
+      "lane_latency_ms": {
+        "n": 200,
+        "mean": 11.579657002002932,
+        "p50": 11.313850001897663,
+        "p95": 12.478305009426549,
+        "p99": 14.763496940722645,
+        "max": 54.71549998037517
+      },
+      "det_queue_ms": {
+        "n": 393,
+        "mean": 0.07464351132512309,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 3.2852119859306224,
+        "max": 9.2618999676779
+      },
+      "lane_queue_ms": {
+        "n": 200,
+        "mean": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0,
+        "max": 0.0
+      },
+      "mode_d_ops": null,
+      "det_shaper": {
+        "delay_ms": 90.0,
+        "keep_ratio_target": 0.566,
+        "seed": 1,
+        "n_in": 393,
+        "n_kept": 222,
+        "n_dropped": 171,
+        "n_delivered": 220,
+        "keep_ratio_measured": 0.5648854961832062,
+        "age_delivered_ms": {
+          "n": 220,
+          "mean": 117.09090909090912,
+          "p50": 120.0,
+          "p95": 120.000000000001,
+          "p99": 129.9999999999999,
+          "max": 130.00000000000034
+        }
+      },
+      "control_stack_ms": {
+        "n": 1200,
+        "mean": 0.6193675007671118,
+        "p50": 0.12744998093694448,
+        "p95": 3.1032049970235676,
+        "p99": 3.373618072364479,
+        "max": 13.939900090917945
+      },
+      "lane_device": null,
+      "dropped_frames": {
+        "det": 7,
+        "lane": 0
+      },
+      "collision": false,
+      "collision_with": null,
+      "lat_rmse_m": 0.0072343269676854085,
+      "lat_max_m": 0.019015523771486187,
+      "heading_mae_deg": 0.1925424100894209,
+      "lane_departures": 0,
+      "steer_rate_rms": 0.05634829648654907,
+      "lane_est_offset_mae_m": 0.052069804471905,
+      "lane_est_heading_mae_deg": 0.41889355193538974,
+      "lka_unavailable_frac": 0.0075,
+      "min_gap_m": 3.2064765194316673,
+      "first_brake_t": 0.5,
+      "gt_ttc_at_first_brake_s": 2.974156386127341,
+      "brake_onsets": 2,
+      "unneeded_brake": false,
+      "stopped": true,
+      "ticks": 1200,
+      "distance_m": 36.6169700504324,
+      "est_samples": 1152,
+      "range_mae_m": 0.386862200436899,
+      "closing_mae_mps": 0.48131225330511285,
+      "ttc_mae_s": 0.8346207479338479,
+      "ttc_median_err_s": 0.6336406059550173,
+      "radar_fused_frac": 0.0,
+      "memory_before": {
+        "free_gb": 5.17,
+        "total_gb": 15.93,
+        "carla_rss_gb": 0.35,
+        "python_rss_gb": 0.69,
+        "vscode_rss_gb": 0.05,
+        "agent_rss_gb": 1.58,
+        "browser_rss_gb": 2.36
+      },
+      "memory_after": {
+        "free_gb": 4.78,
+        "total_gb": 15.93,
+        "carla_rss_gb": 0.37,
+        "python_rss_gb": 1.12,
+        "vscode_rss_gb": 0.05,
+        "agent_rss_gb": 1.55,
+        "browser_rss_gb": 2.3
+      },
+      "fault_arg": "",
+      "wall_s": 33.809277900028974,
+      "code_commit": "7a122a3+dirty",
+      "timestamp": "2026-12-08T01:52:20",
+      "npu_server": null
+    }
+  ]
+}

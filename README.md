@@ -32,6 +32,25 @@
 | **V1** `v1.0.0-rc1` | CARLA GPU 폐루프 AEB + YOLO26n 실제 NPU 검증 | [`reports/v1_final_report.md`](reports/v1_final_report.md) |
 | **V2** `v2.0.0-rc1` | 프레임 나이 기반 비동기 런타임, 추적·Kalman Filter, 강건한 AEB | [`reports/v2_final_report.md`](reports/v2_final_report.md) |
 | **V3** `v3.0.0-rc1` | 다중 모델 NPU 인지, 차선 분할, LKA, AEB+LKA 중재, Radar Fusion | [`reports/v3_final_report.md`](reports/v3_final_report.md) |
+| **V3.1** (2026-12-08) | Mode A 반복 실행(N = 10)과 age·갱신율 GPU 대리 실험 | [`experiments/results/v3_1_summary.md`](experiments/results/v3_1_summary.md) |
+| **ROS 2 확장** (2026-12-19) | V3 GPU 루프를 ROS 2 노드 4개로 분리, warm-up 대조, ROS 경로 지연 주입(결과 요약만, 코드는 비공개) | [`docs/ros2_extension/RESULTS.md`](docs/ros2_extension/RESULTS.md) |
+
+## 한눈에 보기 (Highlights)
+
+1. **Data Age:** 모델 지연은 2.0 ms(RNGD BF16)였지만, 제어가 받는 탐지 결과는 원격 경로에서 p95 **121–126 ms**
+   전 장면이었습니다(로컬 GPU 30 ms).
+2. **ROS 2 warm-up 대조:** V3 GPU 루프를 ROS 2 Jazzy 노드 4개로 나눈 뒤 생긴 제동 결과 차이를 다음과 같이 확인했습니다
+   ([`docs/ros2_extension/`](docs/ros2_extension/RESULTS.md)).
+   - 틱별 추적으로 첫 추론 지연(GPU warm-up)에서 갈라지는 것을 찾았습니다.
+   - warm-up을 끄면 차이가 사라짐을 대조 실험으로 확인했습니다(단일 제동 **7/10 → 0/10**, Fisher p = 0.003, 조건당 N = 10).
+3. **헤드라인 재검증:** 첫 기록 13.7 m vs 2.1 m(각 1회)는 제동 횟수부터 달랐습니다(1회 vs 2회).
+   - 반복 기준선은 4.47 ± 0.55 m(N = 10)였습니다.
+   - GPU 대리 실험(RNGD 실행 아님)에서는 0.8–2.0 m 감소했습니다.
+
+> **해석 범위:**
+> - 시뮬레이션 한정이며 실차 미검증입니다. RNGD 경로는 ROS 2 비교에 포함되지 않습니다.
+> - min_gap은 시뮬레이터 내부 상대 비교용이며 절댓값은 실제 제동 여유가 아닙니다. 시뮬레이터 차량이 제동 중 약 27 m/s²의 미끄러짐 상태에 들어가는 물리를 포함하기 때문입니다
+>   ([`docs/ros2_extension/INVESTIGATION.md`](docs/ros2_extension/INVESTIGATION.md) §4).
 
 ## 핵심 성과 (Key Results)
 
@@ -57,7 +76,7 @@
 
 **실패하거나 안전하지 않았던 결과도 숨기지 않고 기록했습니다.**
 
-- **50 km/h 곡선 + 선행차 제동:** 첫 기록(각 1회)에서 최소 제동 여유가 GPU 13.7 m, RNGD+RNGD 2.1 m였습니다. 두 run은 제동 횟수부터 달라(1회 vs 2회) 이 차이를 data age 효과의 크기로 읽을 수 없습니다. min_gap은 시뮬레이터 내부 상대 비교용이며 절댓값은 실제 제동 여유가 아닙니다.
+- **50 km/h 곡선 + 선행차 제동:** 첫 기록(각 1회)에서 최소 제동 여유가 GPU 13.7 m, RNGD+RNGD 2.1 m였습니다. 두 run은 제동 횟수부터 달라(1회 vs 2회) 이 차이를 data age 효과의 크기로 읽을 수 없습니다. 같은 GPU 설정을 10번 다시 돌린 기준선은 4.47 ± 0.55 m(10회 모두 두 번 제동)였고, 원격 경로처럼 결과 age(+60 ms)와 갱신율(0.566)을 GPU에서 함께 낮추면 2.02 m(bootstrap 95% CI −2.75~−1.24, N=5; +90 ms 조건은 −0.78 m) 줄었습니다. age만 늘리면 두 제동 경로가 섞여 결과가 갈렸고, 이 대리 실험은 RNGD 실행이 아닙니다([`experiments/results/v3_1_summary.md`](experiments/results/v3_1_summary.md)). min_gap은 시뮬레이터 내부 상대 비교용이며 절댓값은 실제 제동 여유가 아닙니다(미끄러짐 물리 포함).
 - **Stale detection:** RNGD 지연에 20% stale 결과를 주입했을 때 보행자 앞 0.33 m에서 정지
 - **Radar fusion:** 세 종류 시나리오 중 두 종류에서 접근 속도 추정이 오히려 악화
 - **반경 39 m 급곡선:** 위험물이 없는데도 10회 중 4회 불필요한 제동 발생
@@ -293,7 +312,7 @@ Map lane center 대비 lateral RMSE이며 정상 세션에서 차선 이탈은 0
 | 다중 모델 NPU가 data age를 증가시키는가? | 탐지 age p95는 원격 121–126 ms, GPU 30 ms이며 두 번째 모델 추가 비용은 약 6 ms입니다. |
 | Radar가 접근 속도를 개선하는가? | 50 km/h 선행차는 개선(0.40 → 0.24 m/s, gap 5.5 → 10.4 m)했지만 보행자와 곡선 장애물에서는 악화됐습니다. |
 | AEB 중 LKA가 안정적인가? | 제동 중 횡방향 오차 12 cm 이하, steering 0.10 이하, 차선 이탈 0회였습니다. |
-| 제어 지연 예산을 만족하는가? | 차선은 약 0.25초까지 가능했습니다. 50 km/h 제동은 첫 기록(각 1회)의 13.7 m vs 2.1 m가 제동 경로부터 달라, 이것만으로는 판단하지 못했습니다. |
+| 제어 지연 예산을 만족하는가? | 차선은 약 0.25초까지 가능했습니다. 50 km/h 제동은 첫 기록(각 1회)의 13.7 m vs 2.1 m가 제동 경로부터 달라 판단 근거가 되지 못했고, GPU 대리 실험(RNGD 실행 아님)에서 0.8–2.0 m 감소했습니다(min_gap은 상대 비교용). |
 
 ![차선 유지 RMSE](assets/plots/v3_lane_keeping_rmse.png)
 ![모드별 frame age](assets/plots/v3_frame_age_by_mode.png)
@@ -342,7 +361,7 @@ Map lane center 대비 lateral RMSE이며 정상 세션에서 차선 이탈은 0
 
 ### 남아 있는 위험과 미해결 문제
 
-- 50 km/h 곡선 선행차 제동 첫 기록(각 1회): 최소 gap GPU 13.7 m, RNGD+RNGD 2.1 m. 제동 횟수가 달라(1회 vs 2회) 효과 크기가 아니며 상대 비교용
+- 50 km/h 곡선 선행차 제동 첫 기록(각 1회): 최소 gap GPU 13.7 m, RNGD+RNGD 2.1 m. 제동 횟수가 달라(1회 vs 2회) 효과 크기가 아니며 상대 비교용. GPU 대리 실험(RNGD 실행 아님)에서는 기준선 4.47 m 대비 0.8–2.0 m 감소
 - RNGD 지연 + 20% stale 탐지에서 횡단 보행자 앞 0.33 m 정지
 - Radar fusion이 30 km/h 보행자와 곡선 장애물 접근 속도 추정을 악화
 - 반경 39 m 무위험 곡선에서 10회 중 4회 불필요한 제동

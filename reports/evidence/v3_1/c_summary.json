@@ -1,0 +1,744 @@
+{
+ "baseline_n": 10,
+ "conditions": {
+  "b_lite": {
+   "label": "기준 Mode A (주입 없음)",
+   "target_delay_ms": 0,
+   "target_keep_ratio": 1.0,
+   "n": 10,
+   "min_gap_m": [
+    4.619124712164508,
+    5.905155710646415,
+    4.071639202051367,
+    4.2534672280249834,
+    4.526187735996286,
+    4.358303713607696,
+    3.97591744298113,
+    4.263861957747359,
+    4.5759314687821595,
+    4.199430702956257
+   ],
+   "mean": 4.474901987495816,
+   "sd": 0.545070879561334,
+   "min": 3.97591744298113,
+   "max": 5.905155710646415,
+   "first_brake_t": [
+    0.75,
+    0.75,
+    0.73,
+    0.71,
+    0.73,
+    0.72,
+    0.72,
+    0.71,
+    0.72,
+    0.71
+   ],
+   "onsets": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE"
+   ],
+   "det_used_n": [
+    381,
+    382,
+    392,
+    392,
+    391,
+    392,
+    393,
+    393,
+    393,
+    392
+   ],
+   "dropped_frames": [
+    17,
+    16,
+    8,
+    7,
+    9,
+    8,
+    7,
+    7,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    56,
+    52,
+    29,
+    26,
+    29,
+    29,
+    26,
+    25,
+    25,
+    27
+   ],
+   "delivered_age_p50_ms": [
+    29.99999999999936,
+    29.999999999999805,
+    29.999999999999805,
+    29.999999999999805,
+    29.999999999999805,
+    29.999999999999805,
+    29.999999999999805,
+    29.99999999999936,
+    29.999999999999805,
+    29.99999999999936
+   ],
+   "delivered_age_p95_ms": [
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137
+   ],
+   "delivered_age_mean_ms": [
+    27.13910761154854,
+    28.350785340314136,
+    28.443877551020403,
+    28.75000000000001,
+    29.002557544757032,
+    28.57142857142858,
+    28.015267175572514,
+    27.68447837150127,
+    28.19338422391858,
+    27.193877551020403
+   ],
+   "n_delivered": [
+    381,
+    382,
+    392,
+    392,
+    391,
+    392,
+    393,
+    393,
+    393,
+    392
+   ]
+  },
+  "c1_d30": {
+   "label": "C1 age +30 ms",
+   "target_delay_ms": 30,
+   "target_keep_ratio": 1.0,
+   "n": 3,
+   "min_gap_m": [
+    4.954458793944601,
+    5.11165004881859,
+    4.011535771959888
+   ],
+   "mean": 4.692548204907694,
+   "sd": 0.5949880024204952,
+   "min": 4.011535771959888,
+   "max": 5.11165004881859,
+   "first_brake_t": [
+    0.54,
+    0.72,
+    0.73
+   ],
+   "onsets": [
+    2,
+    2,
+    2
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE"
+   ],
+   "det_used_n": [
+    389,
+    392,
+    392
+   ],
+   "dropped_frames": [
+    9,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    31,
+    27,
+    26
+   ],
+   "delivered_age_p50_ms": [
+    60.00000000000006,
+    59.99999999999994,
+    59.99999999999961
+   ],
+   "delivered_age_p95_ms": [
+    60.0000000000005,
+    60.0000000000005,
+    60.0000000000005
+   ],
+   "delivered_age_mean_ms": [
+    58.50515463917526,
+    57.92838874680309,
+    57.72378516624041
+   ],
+   "n_delivered": [
+    388,
+    391,
+    391
+   ],
+   "n_shaper_dropped": [
+    0,
+    0,
+    0
+   ],
+   "keep_ratio_measured": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "diff_vs_baseline_m": 0.21764621741187806,
+   "diff_boot95": [
+    -0.44961287026418295,
+    0.7717254539231321
+   ],
+   "ci_excludes_zero": false
+  },
+  "c1_d60": {
+   "label": "C1 age +60 ms",
+   "target_delay_ms": 60,
+   "target_keep_ratio": 1.0,
+   "n": 5,
+   "min_gap_m": [
+    5.02696071782204,
+    6.479908325203655,
+    12.630380102060078,
+    12.630373031386819,
+    12.630334785857329
+   ],
+   "mean": 9.879591392465985,
+   "sd": 3.801516039308068,
+   "min": 5.02696071782204,
+   "max": 12.630380102060078,
+   "first_brake_t": [
+    0.73,
+    0.71,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "onsets": [
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE"
+   ],
+   "det_used_n": [
+    392,
+    392,
+    393,
+    392,
+    392
+   ],
+   "dropped_frames": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    25,
+    25,
+    26,
+    27,
+    25
+   ],
+   "delivered_age_p50_ms": [
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986
+   ],
+   "delivered_age_p95_ms": [
+    90.00000000000074,
+    90.00000000000074,
+    90.0000000000003,
+    90.00000000000074,
+    90.00000000000074
+   ],
+   "delivered_age_mean_ms": [
+    87.38461538461539,
+    87.56410256410258,
+    86.74358974358974,
+    88.41432225063939,
+    86.61538461538466
+   ],
+   "n_delivered": [
+    390,
+    390,
+    390,
+    391,
+    390
+   ],
+   "n_shaper_dropped": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "keep_ratio_measured": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "diff_vs_baseline_m": 5.404689404970169,
+   "diff_boot95": [
+    2.3120350536883403,
+    8.253503091754617
+   ],
+   "ci_excludes_zero": true
+  },
+  "c1_d90": {
+   "label": "C1 age +90 ms",
+   "target_delay_ms": 90,
+   "target_keep_ratio": 1.0,
+   "n": 5,
+   "min_gap_m": [
+    5.912559801445546,
+    12.831079038212037,
+    12.831107190697224,
+    12.63034326908437,
+    12.630377284216694
+   ],
+   "mean": 11.367093316731175,
+   "sd": 3.0508283100604587,
+   "min": 5.912559801445546,
+   "max": 12.831107190697224,
+   "first_brake_t": [
+    0.78,
+    0.73,
+    0.73,
+    0.75,
+    0.75
+   ],
+   "onsets": [
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→BRAKE"
+   ],
+   "det_used_n": [
+    390,
+    393,
+    393,
+    392,
+    392
+   ],
+   "dropped_frames": [
+    10,
+    7,
+    7,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    29,
+    27,
+    26,
+    26,
+    27
+   ],
+   "delivered_age_p50_ms": [
+    120.00000000000003,
+    119.99999999999966,
+    110.00000000000121,
+    119.99999999999966,
+    119.99999999999922
+   ],
+   "delivered_age_p95_ms": [
+    120.000000000001,
+    120.000000000001,
+    120.000000000001,
+    120.000000000001,
+    120.000000000001
+   ],
+   "delivered_age_mean_ms": [
+    118.62694300518135,
+    117.40359897172236,
+    115.29562982005142,
+    117.40359897172236,
+    117.09511568123395
+   ],
+   "n_delivered": [
+    386,
+    389,
+    389,
+    389,
+    389
+   ],
+   "n_shaper_dropped": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "keep_ratio_measured": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "diff_vs_baseline_m": 6.892191329235359,
+   "diff_boot95": [
+    4.083207643924172,
+    8.48002924484842
+   ],
+   "ci_excludes_zero": true
+  },
+  "c2_k566": {
+   "label": "C2 갱신율 0.566",
+   "target_delay_ms": 0,
+   "target_keep_ratio": 0.566,
+   "n": 3,
+   "min_gap_m": [
+    4.045937071686298,
+    4.1845948964736115,
+    3.828697957250591
+   ],
+   "mean": 4.019743308470166,
+   "sd": 0.17938852460691482,
+   "min": 3.828697957250591,
+   "max": 4.1845948964736115,
+   "first_brake_t": [
+    0.51,
+    0.51,
+    0.47
+   ],
+   "onsets": [
+    2,
+    2,
+    2
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE"
+   ],
+   "det_used_n": [
+    391,
+    392,
+    393
+   ],
+   "dropped_frames": [
+    8,
+    8,
+    7
+   ],
+   "det_none_ticks": [
+    30,
+    28,
+    26
+   ],
+   "delivered_age_p50_ms": [
+    29.999999999999805,
+    29.99999999999936,
+    29.99999999999936
+   ],
+   "delivered_age_p95_ms": [
+    30.000000000001137,
+    30.000000000001137,
+    30.000000000001137
+   ],
+   "delivered_age_mean_ms": [
+    27.828054298642506,
+    27.612612612612597,
+    26.53153153153156
+   ],
+   "n_delivered": [
+    221,
+    222,
+    222
+   ],
+   "n_shaper_dropped": [
+    170,
+    170,
+    171
+   ],
+   "keep_ratio_measured": [
+    0.5652173913043478,
+    0.5663265306122449,
+    0.5648854961832062
+   ],
+   "diff_vs_baseline_m": -0.4551586790256499,
+   "diff_boot95": [
+    -0.8557167547630362,
+    -0.14026307912279293
+   ],
+   "ci_excludes_zero": true
+  },
+  "c3a_d60_k566": {
+   "label": "C3a +60 ms & 0.566",
+   "target_delay_ms": 60,
+   "target_keep_ratio": 0.566,
+   "n": 5,
+   "min_gap_m": [
+    3.218742268404853,
+    1.940090500487115,
+    1.750830045732134,
+    3.6102267892037783,
+    1.7416569310747643
+   ],
+   "mean": 2.4523093069805286,
+   "sd": 0.8927010192476997,
+   "min": 1.7416569310747643,
+   "max": 3.6102267892037783,
+   "first_brake_t": [
+    0.53,
+    0.42,
+    0.45,
+    0.51,
+    0.45
+   ],
+   "onsets": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WARNING→RELEASE→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE"
+   ],
+   "det_used_n": [
+    392,
+    393,
+    392,
+    393,
+    393
+   ],
+   "dropped_frames": [
+    7,
+    6,
+    7,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    26,
+    24,
+    26,
+    25,
+    26
+   ],
+   "delivered_age_p50_ms": [
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986,
+    89.99999999999986
+   ],
+   "delivered_age_p95_ms": [
+    90.00000000000074,
+    90.00000000000074,
+    90.00000000000033,
+    90.00000000000074,
+    90.00000000000074
+   ],
+   "delivered_age_mean_ms": [
+    88.13636363636367,
+    86.47058823529412,
+    86.27272727272727,
+    86.5610859728507,
+    87.64705882352943
+   ],
+   "n_delivered": [
+    220,
+    221,
+    220,
+    221,
+    221
+   ],
+   "n_shaper_dropped": [
+    170,
+    171,
+    170,
+    171,
+    171
+   ],
+   "keep_ratio_measured": [
+    0.5663265306122449,
+    0.5648854961832062,
+    0.5663265306122449,
+    0.5648854961832062,
+    0.5648854961832062
+   ],
+   "diff_vs_baseline_m": -2.022592680515287,
+   "diff_boot95": [
+    -2.7525771439523377,
+    -1.2444840444656318
+   ],
+   "ci_excludes_zero": true
+  },
+  "c3b_d90_k566": {
+   "label": "C3b +90 ms & 0.566",
+   "target_delay_ms": 90,
+   "target_keep_ratio": 0.566,
+   "n": 5,
+   "min_gap_m": [
+    3.2064765194316673,
+    3.782959114982103,
+    3.8941533024394257,
+    3.018670783140574,
+    4.569329336220177
+   ],
+   "mean": 3.694317811242789,
+   "sd": 0.613987928564756,
+   "min": 3.018670783140574,
+   "max": 4.569329336220177,
+   "first_brake_t": [
+    0.5,
+    0.53,
+    0.51,
+    0.52,
+    0.54
+   ],
+   "onsets": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "collisions": 0,
+   "transitions": [
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→CLEAR→WATCH→WARNING→BRAKE",
+    "CLEAR→WATCH→WARNING→RELEASE→WATCH→CLEAR→WATCH→CLEAR→WATCH→WARNING→BRAKE"
+   ],
+   "det_used_n": [
+    393,
+    393,
+    393,
+    392,
+    393
+   ],
+   "dropped_frames": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "det_none_ticks": [
+    25,
+    27,
+    25,
+    25,
+    26
+   ],
+   "delivered_age_p50_ms": [
+    120.0,
+    120.0,
+    119.99999999999922,
+    120.00000000000003,
+    119.99999999999943
+   ],
+   "delivered_age_p95_ms": [
+    120.000000000001,
+    120.000000000001,
+    120.000000000001,
+    120.000000000001,
+    120.000000000001
+   ],
+   "delivered_age_mean_ms": [
+    117.09090909090912,
+    117.50000000000003,
+    116.68181818181822,
+    117.27272727272731,
+    116.22727272727278
+   ],
+   "n_delivered": [
+    220,
+    220,
+    220,
+    220,
+    220
+   ],
+   "n_shaper_dropped": [
+    171,
+    171,
+    171,
+    170,
+    171
+   ],
+   "keep_ratio_measured": [
+    0.5648854961832062,
+    0.5648854961832062,
+    0.5648854961832062,
+    0.5663265306122449,
+    0.5648854961832062
+   ],
+   "diff_vs_baseline_m": -0.780584176253027,
+   "diff_boot95": [
+    -1.3567081413579123,
+    -0.20456904169873108
+   ],
+   "ci_excludes_zero": true
+  }
+ }
+}
