@@ -5,7 +5,7 @@
 **출처**
 - 구현과 run별 기록은 비공개 저장소 `carla-npu-driving`에 있습니다.
 - 이 폴더에는 다음만 둡니다:
-  - 결과 요약 CSV(`data/`)
+  - 결과 요약 CSV(`results/`)
   - 핵심 그림(`img/`)
   - 조사 요약([`INVESTIGATION.md`](INVESTIGATION.md))
 - CSV에 없는 숫자에는 비공개 저장소의 출처 파일 이름을 적었습니다.
@@ -29,7 +29,7 @@
 - **동등성 검증:** fake CARLA 월드에서 노드 코어의 결과가 원본 `v3.run()`과 모든 틱·모든 필드에서 같았습니다.
 
 ## 1. 공정 비교: 모든 조건 warm-up 2 (조건당 N = 10, curve_lead_brake 50 km/h)
-출처: [`data/fair_summary.csv`](data/fair_summary.csv), [`data/fair_tests.csv`](data/fair_tests.csv)
+출처: [`data/fair_summary.csv`](results/fair_summary.csv), [`data/fair_tests.csv`](results/fair_tests.csv)
 
 ![min_gap per run](img/fair_min_gap.png)
 
@@ -47,7 +47,7 @@
 - 그림의 회색 띠는 v3.1 기준선 범위(3.98–5.91 m, [`experiments/results/v3_1_summary.md`](../../experiments/results/v3_1_summary.md))입니다.
 
 ## 2. warm-up 대조 (4조건 × N = 10)
-출처: [`data/warmup_summary.csv`](data/warmup_summary.csv), [`data/warmup_tests.csv`](data/warmup_tests.csv)
+출처: [`data/warmup_summary.csv`](results/warmup_summary.csv), [`data/warmup_tests.csv`](results/warmup_tests.csv)
 
 ![warm-up control](img/warmup_min_gap.png)
 
@@ -82,7 +82,7 @@
 - **30 km/h(N = 3):** 주입 지연이 늘수록 여유가 줄어드는 경향만 봅니다.
 
 ## 4. 전송 비용과 QoS
-출처: [`data/be_resend_summary.csv`](data/be_resend_summary.csv), 비공개 저장소 `experiments/results/transport_modes.md`
+출처: [`data/be_resend_summary.csv`](results/be_resend_summary.csv), 비공개 저장소 `experiments/results/transport_modes.md`
 
 - **단계별 전송 시간**(reliable, run p50):
   - 이미지 bridge → perception: 약 13.5 ms 또는 3.3 ms. run마다 대체로 둘 중 하나이고 원인은 미확인입니다.

@@ -25,7 +25,7 @@
 - C에서 warm-up을 끄면 단일 제동이 **7/10 → 0/10**으로 줄었습니다(Fisher p = 0.003). C cold와 B cold는 차이가 없었습니다.
 - B에 warm-up을 켜면 단일 제동은 3/10이었습니다(B cold 0/10 대비 Fisher p = 0.21).
 - 정리: 틱별 추적으로 첫 추론 지연(GPU warm-up)에서 갈라지는 것을 찾고, warm-up을 끄면 차이가 사라짐을 대조 실험으로
-  확인했습니다. 수치는 [`data/warmup_summary.csv`](data/warmup_summary.csv)에 있습니다.
+  확인했습니다. 수치는 [`data/warmup_summary.csv`](results/warmup_summary.csv)에 있습니다.
 
 ## 3. 공정 기준 (모든 조건 warm-up 2)
 - 단일 제동은 A 6/10, B 3/10, C 7/10이고, 쌍별 Fisher p는 0.18–1.0입니다. **N = 10에서 차이를 확인하지 못했습니다.**
