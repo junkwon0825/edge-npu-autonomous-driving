@@ -180,10 +180,11 @@ faults). Minimum gaps:
 | Case | A (GPU) | D (RNGD + RNGD) |
 |---|---|---|
 | Pedestrian crossing, 50 km/h | 3.44 m (V2: 2.27 m; V1: side collision) | 2.11 m |
-| Curve + lead vehicle braking, 50 km/h | 13.7 m | **2.1 m** |
+| Curve + lead vehicle braking, 50 km/h | 13.7 m (N = 1, 1 brake onset) | **2.1 m** (N = 1, 2 onsets) |
 | Curve + static obstacle, 50 km/h | 17.5 m | 12.4 m |
 
-The ~90 ms extra detection age of the remote NPU costs up to 11.6 m of margin.
+The curve pair (N = 1 each) differs by 11.6 m, but the GPU run braked once and the RNGD run twice, so the gap
+is not an effect size of the extra detection age. Min_gap values are relative comparisons inside the simulator, not real braking margins.
 
 **Arbitration check (all V3 logs):**
 - 29,618 braking ticks, all in `AEB_PRIORITY` or `AEB_AND_LKA_DEGRADED`.
@@ -297,7 +298,8 @@ The B+C failover configuration handles this, as the stall and crash runs show.
 
 ## 16. Known limitations
 1. **The remote RNGD loop is near-real-time, not real-time.** Detection age p95 is 121–126 ms vs 30 ms
-   on the GPU, and the safety margin at 50 km/h shrinks by up to 11.6 m.
+   on the GPU. Its effect on the 50 km/h braking margin is not measured as an effect size (single runs with
+   different brake paths).
 2. **Modes C/D need lane failover** to survive transport degradation (§14).
 3. **Unneeded braking on the 39 m-radius curve** (4/10 runs), and early braking for a kerbside pedestrian
    while cornering.
@@ -336,7 +338,8 @@ bash scripts/v3_matrix_focused.sh lk_strong lane_age lane_age2 comb_a comb_b com
   - a split-conv workaround for YOLO26s
 - **Where system latency dominates.** Remote transport turns 2–3 ms of compute into 60–100 ms of latency
   and 120 ms of perception age. Lane keeping tolerates this, because the measured limit is about 0.25 s.
-  Emergency braking at 50 km/h loses up to 11.6 m of margin.
+  At 50 km/h the single-run braking margins differ by 11.6 m, but the runs took different brake paths, so this
+  is not an effect size.
 - **Where runtime behaviour matters more than numerics.** The scary night/rain result turned out to be
   request timeouts plus a missing lane fallback, not the NPU's arithmetic. Two simulation bugs (hidden
   failover wait, ineffective stale injection) were found because the numbers looked too good.
