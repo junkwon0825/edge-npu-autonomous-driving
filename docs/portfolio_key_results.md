@@ -60,10 +60,14 @@ Simulation-based research prototype, not a production system. NPU model table: `
   - RNGD output equals GPU BF16 (IoU 0.991–0.998 vs FP32).
   - The 2–6 % gap of the deployed path comes from a double resize in preprocessing.
   *(v3_lane_correctness_*)*
-- **Night/rain failure root cause:** remote request timeouts plus no lane fallback, not numerics. Healthy
+- **Night/rain failure:** it coincided with remote request timeouts and no lane fallback; not numerics. Healthy
   reruns had 0 departures. *(v3_closed_loop_rerun_nightrain)*
 - **Remote NPU in the loop:** detection age p95 121–126 ms vs 30 ms on the GPU. At 50 km/h on a curve with
-  a braking lead vehicle, the minimum gap falls from 13.7 m to 2.1 m.
+  a braking lead vehicle, one run each gave 13.7 m (GPU) and 2.1 m (RNGD), with one vs two brake onsets, so
+  this is not an effect size. In a GPU proxy (v3.1, `experiments/results/v3_1_summary.md`), +60 ms detection age with 0.566 of the updates
+  lowered the repeated baseline (4.47 ± 0.55 m, N = 10) by 2.02 m (bootstrap CI −2.75 to −1.24; +90 ms: −0.78 m);
+  the proxy is a GPU run, not an RNGD run.
+  min_gap values are relative comparisons inside the simulator, not real braking margins (sliding physics included).
 - **Radar fusion stage 1:** mixed.
   - Better: lead vehicle at 50 km/h (closing MAE 0.40 → 0.24 m/s, gap 5.5 → 10.4 m).
   - Worse: pedestrian at 30 km/h and curve obstacle (closing MAE up to 2.85 m/s).

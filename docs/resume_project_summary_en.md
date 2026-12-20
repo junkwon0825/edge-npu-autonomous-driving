@@ -20,9 +20,9 @@ and quantified how system latency, not model latency, changes vehicle behaviour.
   - Scaled to 1,762 inferences/s on 4 PEs.
 - **Closed-loop evaluation:** evaluated camera-based AEB + LKA (with radar fusion) in 80 CARLA
   closed-loop runs: 36 hazard runs with 0 collisions, and lane RMSE 0.8–2.6 cm on straight, mild-curve, night and rain routes.
-  - Reported the unsafe cases too: remote data age cut a 50 km/h braking margin from 13.7 m to
-    2.1 m.
-  - Traced a night/rain lane failure to request timeouts, not NPU precision.
+  - Reported the unsafe cases too: on a 50 km/h curve one remote-RNGD run left a 2.1 m margin (GPU run: 13.7 m;
+    one run each, different brake paths; min_gap values are relative comparisons inside the simulator, not real braking margins).
+  - Showed that a night/rain lane failure was not NPU precision; the failing runs coincided with request timeouts.
 
 ## Detailed portfolio version
 **Problem:** a fast NPU model does not by itself make a safe driving loop. The project measures where
@@ -72,11 +72,12 @@ time goes between the camera and the actuator, and what that does to braking and
   - 29,618 braking ticks, all with |steer| ≤ 0.10
 - **Failure analysis:** a night/rain lane failure looked like a BF16 issue.
   - A same-frame GPU vs NPU test on 440 frames showed RNGD = GPU BF16 (IoU 0.991–0.998).
-  - The cause was remote request timeouts under host memory pressure, combined with no lane fallback.
+  - The failing runs coincided with remote request timeouts under host memory pressure, and there was no lane
+    fallback.
   - Healthy reruns recovered (0 departures).
 
 **Honest limits:**
-- remote data age at 50 km/h (2.1 m margin)
+- remote data age at 50 km/h (single runs: 2.1 m vs 13.7 m on the GPU; relative values only)
 - 20 % stale detections (0.33 m gap)
 - radar fusion worse in two scenario types
 - unneeded braking on a tight curve

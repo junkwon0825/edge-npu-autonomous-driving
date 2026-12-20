@@ -107,8 +107,11 @@ No.
 **How old can perception be before control fails?**
 - **Lane keeping:** about 0.25 s. Up to +150 ms of injected lane latency still kept the lane. At +250 ms
   the 0.3 s stale gate rejects about half the results and LKA is unavailable 57–65 % of the time.
-- **Braking:** the remote NPU's extra ~90 ms of detection age cut the margin at 50 km/h on a curve from
-  13.7 m to 2.1 m.
+- **Braking:** on a 50 km/h curve one GPU run stopped at 13.7 m and one RNGD run at 2.1 m (N = 1 each, detection
+  age p95 30 vs 90 ms). The runs braked once vs twice, so the gap is not an effect size of the extra age. In a GPU proxy (v3.1, `experiments/results/v3_1_summary.md`), +60 ms detection age with 0.566 of the updates
+  lowered the repeated baseline (4.47 ± 0.55 m, N = 10) by 2.02 m (bootstrap CI −2.75 to −1.24; +90 ms: −0.78 m);
+  the proxy is a GPU run, not an RNGD run.
+  min_gap values are relative comparisons inside the simulator, not real braking margins (sliding physics included).
 
 **How are multiple models scheduled on the NPU?**
 One model per PE (`furiosa:0` detection, `furiosa:1` lane), each with its own worker, fed by one upload
@@ -163,7 +166,8 @@ The lesson: "supported" is not the same as "supported at your shape".
 - **Data age:** how old the result is when control uses it. 121–126 ms (p95) for remote detection,
   vs 30 ms on the local GPU.
 
-Control quality depends on data age, so a 2 ms model can still give a 2.1 m braking margin.
+Control quality depends on data age as well as model time: a 2 ms model gave detections that were 121–126 ms old
+(p95) over the remote path.
 
 **What happens when perception results are stale?**
 Every result carries its capture time. Two gates use it:
@@ -195,7 +199,8 @@ In 29,618 logged braking ticks the arbiter was always in an AEB mode with |steer
 error while braking stayed ≤ 12 cm on curves.
 
 **What safety limitations remain?**
-- **Margin:** remote NPU data age cuts the 50 km/h curve braking margin from 13.7 m to 2.1 m.
+- **Margin:** one 50 km/h curve run each gave 13.7 m (GPU) and 2.1 m (RNGD), with one vs two brake onsets, so the
+  effect of remote data age on the margin is not measured. min_gap values are relative comparisons inside the simulator, not real braking margins.
 - **Stale detections** can bring the car within 0.33 m of a pedestrian.
 - **Unneeded braking:** on a 39 m-radius curve in 4 of 10 runs, and early braking for a kerbside
   pedestrian. The root cause is open because the target state was not logged.
